@@ -10,7 +10,7 @@
         <property name="net.sf.jasperreports.json.field.expression" value="student.gender"/>
         <fieldDescription><![CDATA[student.gender]]></fieldDescription>
     </field>
-    <field name="photo" class="java.lang.String">
+    <field name="student.photo" class="java.lang.String">
         <property name="net.sf.jasperreports.json.field.expression" value="student.photo"/>
         <fieldDescription><![CDATA[student.photo (Base64 string)]]></fieldDescription>
     </field>
@@ -60,10 +60,17 @@
                 </box>
                 <image hAlign="Center" onErrorType="Blank">
                     <reportElement x="0" y="0" width="130" height="110" uuid="02e5f74f-586c-4577-8aa4-41817a955bb5"/>
-                    <imageExpression><![CDATA[new java.io.ByteArrayInputStream(
-                        java.util.Base64.getDecoder().decode($F{photo})
-                    )
-                    ]]></imageExpression>
+<!--                    <imageExpression><![CDATA[new java.io.ByteArrayInputStream(-->
+<!--                        java.util.Base64.getDecoder().decode($F{photo})-->
+<!--                    )-->
+<!--                    ]]></imageExpression>-->
+                    <imageExpression class="java.io.InputStream">
+                        <![CDATA[
+                            $F{student.photo} != null
+                                ? new java.io.ByteArrayInputStream(java.util.Base64.getDecoder().decode($F{student.photo}))
+                                : null
+                        ]]>
+                    </imageExpression>
                 </image>
             </frame>
         </band>

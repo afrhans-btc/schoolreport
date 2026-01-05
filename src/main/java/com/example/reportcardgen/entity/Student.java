@@ -35,4 +35,3 @@ public class Student {
     private byte[] photo;
 
 }
-

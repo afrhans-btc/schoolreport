@@ -25,4 +25,3 @@ public class StudentDTO {
     @JdbcTypeCode(Types.VARBINARY)
     private byte[] photo;
 }
-

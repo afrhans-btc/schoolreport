@@ -13,7 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
-import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.data.JsonDataSource;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -92,8 +92,9 @@ public class ReportService {
 
                 Map<String, Object> parameters = new HashMap<>();
                 parameters.put("jsonSourcePath", jsonFile.toAbsolutePath().toString());
+                JsonDataSource dataSource = new JsonDataSource(jsonFile.toFile());
 
-                JasperPrint jasperPrint = JasperFillManager.fillReport(report, parameters, new JREmptyDataSource());
+                JasperPrint jasperPrint = JasperFillManager.fillReport(report, parameters, dataSource);
 
                 log.info("Report filled successfully. Pages: {}", jasperPrint.getPages().size());
 
@@ -109,7 +110,7 @@ public class ReportService {
         }
     }
 
-    private StudentDTO mapStudent(Student s) {
+     private StudentDTO mapStudent(Student s) {
         StudentDTO dto = new StudentDTO();
         dto.setId(s.getId());
         dto.setName(s.getName());

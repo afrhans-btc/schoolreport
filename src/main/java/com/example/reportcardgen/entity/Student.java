@@ -1,10 +1,14 @@
 package com.example.reportcardgen.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.JdbcTypeCode;
 
+import java.sql.Types;
 import java.time.LocalDate;
 
 @Entity
@@ -24,5 +28,11 @@ public class Student {
     private Integer totalMarks;
     private Double percentage;
     private String grade;
+
+    @Lob
+    @JdbcTypeCode(Types.VARBINARY)
+    @Column(name = "photo", columnDefinition = "BYTEA")
+    private byte[] photo;
+
 }
 

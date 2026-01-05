@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.21.2.final using JasperReports Library version 6.21.2-8434a0bd7c3bbc37cbf916f2968d35e4b165821a  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="student_info_subreport" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3f02ae3e-f39c-40b7-9df2-732c7c47739b">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SchoolReport Adaptor"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter (4)"/>
 	<queryString language="json">
 		<![CDATA[]]>
 	</queryString>
@@ -17,9 +17,13 @@
 		<property name="net.sf.jasperreports.json.field.expression" value="student.rollNumber"/>
 		<fieldDescription><![CDATA[student.rollNumber]]></fieldDescription>
 	</field>
-	<field name="class" class="java.lang.String">
-		<property name="net.sf.jasperreports.json.field.expression" value="student.class"/>
-		<fieldDescription><![CDATA[student.class]]></fieldDescription>
+	<field name="className" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="student.className"/>
+		<fieldDescription><![CDATA[student.className]]></fieldDescription>
+	</field>
+	<field name="gender" class="java.lang.String">
+		<property name="net.sf.jasperreports.json.field.expression" value="student.gender"/>
+		<fieldDescription><![CDATA[student.gender]]></fieldDescription>
 	</field>
 	<field name="dob" class="java.lang.String">
 		<property name="net.sf.jasperreports.json.field.expression" value="student.dob"/>
@@ -42,12 +46,12 @@
 		<fieldDescription><![CDATA[student.grade]]></fieldDescription>
 	</field>
 	<background>
-		<band splitType="Stretch"/>
+		<band height="60" splitType="Stretch"/>
 	</background>
 	<columnHeader>
 		<band height="40" splitType="Stretch">
 			<staticText>
-				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="0" y="0" width="570" height="40" forecolor="#FFFFFF" backcolor="#3A43F2" uuid="10facc8d-1a6b-4ad6-8907-a33239f8e4e2"/>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="0" width="570" height="40" forecolor="#FFFFFF" backcolor="#3A43F2" uuid="10facc8d-1a6b-4ad6-8907-a33239f8e4e2"/>
 				<box leftPadding="10"/>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial Black" size="14"/>
@@ -57,7 +61,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="216" splitType="Stretch">
+		<band height="160" splitType="Stretch">
 			<staticText>
 				<reportElement stretchType="ElementGroupHeight" x="0" y="10" width="100" height="30" uuid="ae18d440-7bf6-4044-ba99-cae093daa0ad"/>
 				<box>
@@ -261,7 +265,7 @@
 				<textElement verticalAlignment="Middle">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{class}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{className}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont">
 				<reportElement stretchType="ElementGroupHeight" x="400" y="10" width="170" height="30" uuid="251eb21a-6503-480a-bb53-c77cac2cb645"/>
@@ -275,6 +279,55 @@
 					<font size="12"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{totalMarks}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="53">
+			<staticText>
+				<reportElement x="0" y="10" width="100" height="30" forecolor="#3A43F2" uuid="40155a12-1a56-4537-aa4b-569e4541feeb"/>
+				<box leftPadding="10"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans Mono" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gender]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="180" y="10" width="60" height="30" forecolor="#3A43F2" uuid="498b7d35-6d02-4f23-88d4-9180ccc1ceb1"/>
+				<box leftPadding="10"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans Mono" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Male]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="420" y="10" width="60" height="30" forecolor="#3A43F2" uuid="21888785-1c71-4949-ac52-61a151f69a2d"/>
+				<box leftPadding="10"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans Mono" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Other]]></text>
+			</staticText>
+			<staticText>
+				<reportElement stretchType="ElementGroupHeight" x="300" y="10" width="70" height="30" forecolor="#3A43F2" uuid="3ab1f820-776e-4493-b169-3f1ff4d2e87f"/>
+				<box leftPadding="10"/>
+				<textElement verticalAlignment="Middle">
+					<font fontName="DejaVu Sans Mono" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Female]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="155" y="11" width="25" height="30" uuid="3bba9fd6-4a34-4bd8-b391-830d828b0bd5"/>
+                <textElement verticalAlignment="Middle"><font fontName="DejaVu Sans"/></textElement>
+				<textFieldExpression><![CDATA[($F{gender}.equals("Male") ? "\u26AB" :"\u26AA")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="274" y="10" width="25" height="30" uuid="5c002a49-6505-46be-b630-04b4d41a406f"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[($F{gender}.equals("Female") ? "\u26AB" :"\u26AA")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="395" y="10" width="25" height="30" uuid="f9e7f443-6ee7-4314-8918-c36b39849381"/>
+				<textElement verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[($F{gender}.equals("other") ? "\u26AB" :"\u26AA")]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>

@@ -40,6 +40,7 @@ dependencies {
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.0'
     implementation 'net.sf.jasperreports:jasperreports:6.21.5'
+    implementation 'net.sf.jasperreports:jasperreports-fonts:6.21.5'
 }
 
 tasks.named('test') {
